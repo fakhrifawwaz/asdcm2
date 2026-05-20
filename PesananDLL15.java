@@ -11,6 +11,7 @@ public class PesananDLL15 {
     }
 
     //tambah pesanan
+    // Kompleksitas O(1) - tambah di tail
     public void tambahPesanan(int kodePesanan, String namaPesanan, int harga, String namaPembeli) {
 
         Pesanan15 baru = new Pesanan15(kodePesanan, namaPesanan, harga, namaPembeli);
@@ -30,6 +31,7 @@ public class PesananDLL15 {
     }
 
     //laporan pesanan
+    // Kompleksitas O(n^2) - bubble sort (di method laporanPesanan Anda)
     public void laporanPesanan() {
 
         System.out.println("=== LAPORAN PESANAN (URUT NAMA PESANAN) ===");
@@ -93,7 +95,48 @@ public class PesananDLL15 {
         System.out.println("Total Pendapatan : Rp " + total);
     }
 
+    public int getTotalPendapatan() {
+        int total = 0;
+        Pesanan15 curr = head;
+        while (curr != null) {
+            total += curr.harga;
+            curr = curr.next;
+        }
+    return total;
+    }
 
+    // Kompleksitas O(n) - linear search
+    public void hapusPesanan(int kode) {
+    Pesanan15 current = head;
+        while (current != null) {
+            if (current.kodePesanan == kode) {
+                if(head == tail) {
+                    head = tail = null;
+                }
+                else if (current == head) {
+                    head = head.next;
+                    head.prev = null;
+                }
+                else if (current == tail) {
+                    tail = tail.prev;
+                    tail.next = null;
+                }
+                else {
+                    current.prev.next = current.next;
+                    current.next.prev = current.prev;
+                }
+                totalPendapatan -= current.harga;
+                System.out.println("Pesanan dengan kode " + kode + " (" + current.namaPesanan + ") dihapus.");
+                return;
+            }
+            current = current.next;
+        }
+        System.out.println("Kode pesanan " + kode + " tidak ditemukan.");
+    }
+
+
+
+    
     public boolean isEmpty() {
         if (head == null) {
             return true;

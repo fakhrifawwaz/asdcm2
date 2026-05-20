@@ -6,10 +6,10 @@ public class Main15 {
         PesananDLL15 pesanan = new PesananDLL15();
 
         //data awal sesuai jobsheet
-        antrian.tambahAntrian("Ainra", "08224500000");
-        antrian.tambahAntrian("Danra", "08224511111");
-        antrian.tambahAntrian("Sanri", "08224522222");
-        antrian.tambahAntrian("Vania", "08422234556");
+        antrian.tambahAntrian("Omar", "08110990001");
+        antrian.tambahAntrian("Pita", "08110990002");
+        antrian.tambahAntrian("Qira", "08110990003");
+        antrian.tambahAntrian("Fakhri", "08110990004");
 
         int pilihan;
         do {
@@ -59,7 +59,26 @@ public class Main15 {
                     //laporan pesanan
                     pesanan.laporanPesanan();
                     break;
-                
+                case 5:
+                    System.out.println("Total Pendapatan: Rp " + pesanan.getTotalPendapatan());
+                    break;
+                case 6:
+                    System.out.print("Masukkan kode pesanan yang akan dihapus: ");
+                    int kodeHapus = sc.nextInt();
+                    sc.nextLine();
+                    pesanan.hapusPesanan(kodeHapus);
+                    break;
+                case 7:
+                    System.out.print("Masukkan nama pembeli yang dicari: ");
+                    String cariNama = sc.nextLine();
+                    antrian.cariPembeli(cariNama);
+                    break;
+                case 8:
+                    antrian.sortAntrian();
+                    System.out.println("Berikut antrian setelah diurutkan:");
+                    antrian.cetakAntrian();
+                    break;
+
                 case 0:
                     System.out.println("Terima kasih! Program selesai.");
                     break;
@@ -75,6 +94,7 @@ public class Main15 {
 
         sc.close();
     }
+    
     private static void tampilkanMenu() {
         System.out.println("==============================");
         System.out.println("SISTEM ANTRIAN ROYAL DELISH");
@@ -83,6 +103,10 @@ public class Main15 {
         System.out.println("2. Cetak Antrian");
         System.out.println("3. Hapus Antrian & Input Pesanan");
         System.out.println("4. Laporan Pesanan");
+        System.out.println("5. Hitung Total Pendapatan");
+        System.out.println("6. Hapus Pesanan");
+        System.out.println("7. Cari Pembeli");
+        System.out.println("8. Urutkan Antrian");
         System.out.println("0. Keluar");
     }
 }
